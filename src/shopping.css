@@ -1,0 +1,200 @@
+.shopping h1,
+.shopping h2 {
+  margin: 0;
+}
+.shopping h2 {
+  font-size: 24px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.cartTotal {
+  border-radius: 22px;
+  background: #f9efdd;
+  color: #462c16;
+  padding: clamp(18px, 4vw, 28px);
+  border: 1px solid #ecddc3;
+}
+.cartFigures {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 14px;
+  font-size: 14px;
+  font-weight: 650;
+}
+.cartFigures strong {
+  display: block;
+  font-size: clamp(22px, 4vw, 32px);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.3;
+  margin-top: 5px;
+  letter-spacing: -0.04em;
+}
+.cartFigures > div:last-child strong {
+  color: #a32f1c;
+}
+.cartTotal p {
+  border-top: 1px solid #e6d4b6;
+  padding-top: 14px;
+  margin-top: 16px;
+  color: #674a32;
+  font-size: 13px;
+  line-height: 1.65;
+}
+.cartRecipe,
+.cartRecipe a,
+.cartActions,
+.cartItem summary {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.cartRecipe,
+.cartRecipe a {
+  justify-content: space-between;
+}
+.cartRecipe {
+  border-top: 1px solid var(--line);
+  padding-top: 10px;
+  margin-top: 10px;
+}
+.cartRecipe a {
+  flex: 1;
+  min-height: 44px;
+  font-weight: 650;
+}
+.cartRecipe a:hover {
+  text-decoration: underline;
+}
+.cartRecipe small {
+  white-space: nowrap;
+  font-size: 13px;
+  color: #655d50;
+}
+.cartRecipe button {
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  color: var(--red);
+}
+.cartRecipe button:hover {
+  background: #fff1e7;
+}
+.cartItems > .row {
+  margin-bottom: 12px;
+}
+.cartItems > .row span {
+  font-size: 13px;
+  font-weight: 650;
+  color: #675541;
+}
+.cartItem {
+  display: grid;
+  grid-template-columns: 46px minmax(0, 1fr);
+  gap: 0 14px;
+  border-top: 1px solid var(--line);
+  padding: 17px 0 6px;
+}
+.cartItem label {
+  display: grid;
+  grid-template-columns: 20px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+  min-height: 48px;
+}
+.cartItem input {
+  width: 20px;
+  height: 20px;
+  accent-color: var(--red);
+}
+.cartItem b,
+.cartItem small {
+  display: block;
+}
+.cartItem small {
+  font-size: 13px;
+  color: #665c50;
+  margin-top: 4px;
+}
+.cartItem input:checked + span b {
+  text-decoration: line-through;
+  color: #716657;
+}
+.cartItem strong {
+  font-variant-numeric: tabular-nums;
+}
+.cartItem details,
+.cartItem > small {
+  grid-column: 2;
+  margin-left: 32px;
+}
+.cartItem details p {
+  padding: 4px 0;
+  color: #685843;
+  font-size: 13px;
+}
+.cartItem summary {
+  list-style: none;
+  line-height: 1.5;
+  font-size: 13px;
+  color: #a1321a;
+  gap: 6px;
+}
+.cartItem summary::-webkit-details-marker {
+  display: none;
+}
+.cartItem summary svg {
+  width: 16px;
+  height: 16px;
+}
+.cartItem details[open] svg {
+  transform: rotate(180deg);
+}
+.cartActions {
+  flex-wrap: wrap;
+}
+.cartActions > * {
+  flex: 1 1 230px;
+  min-height: 50px;
+}
+.shopping textarea {
+  min-height: 220px;
+  padding: 14px;
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+}
+@media (max-width: 530px) {
+  .cartItem label {
+    grid-template-columns: 20px minmax(0, 1fr);
+    gap: 6px 10px;
+  }
+  .cartItem strong {
+    grid-column: 2;
+  }
+  .cartItem {
+    column-gap: 10px;
+  }
+  .cartItem details,
+  .cartItem > small {
+    margin-left: 30px;
+  }
+  .cartRecipe a {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+  }
+  .shopping .panel {
+    padding: 16px;
+  }
+  .cartFigures {
+    font-size: 13px;
+  }
+  .cartFigures strong {
+    font-size: 21px;
+  }
+  .shopping h2 {
+    font-size: 22px;
+  }
+}

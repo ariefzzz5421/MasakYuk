@@ -1,12 +1,13 @@
 "use client";
-import { Food } from "./food";
+import { Cost } from "./cost";
+
 import Link from "next/link";
 import Image from "next/image";
-import { useState } from "react";
-import { Play, ShoppingBasket, Trash2, ArrowLeft } from "lucide-react";
-import { Recipe, recipes, amount } from "./data/recipes";
+
+import { Play, ShoppingBasket, ArrowLeft } from "lucide-react";
+import { Recipe } from "./data/recipes";
 import { pans } from "./data/pans";
-import { Meta, Save, useLocal, toggle, Basket } from "./shared";
+import { Meta, Save, useLocal, Basket } from "./shared";
 import { Ingredients } from "./ingredients";
 export function Detail({ r }: { r: Recipe }) {
   const [scale] = useLocal("scale" + r.slug, 1),
@@ -31,14 +32,10 @@ export function Detail({ r }: { r: Recipe }) {
         </div>
         <div className="stack">
           <h1>{r.title}</h1>
-          <Meta r={r} />
+          <Meta r={{ ...r, serves: r.serves * scale }} />
           <p>{r.description}</p>
-          <p>
-            Anggaran · {r.budget} <br />
-            <Link className="red" href={"/bahan?resep=" + r.slug}>
-              Cek harga per kemasan →
-            </Link>
-          </p>
+          <div>Anggaran · {r.budget}</div>
+          <Cost r={r} scale={scale} />
           <div>
             {r.source ? (
               <>
@@ -82,9 +79,7 @@ export function Detail({ r }: { r: Recipe }) {
         <section className="panel">
           <h2>Bahan</h2>
           <Ingredients r={r} />
-          <Link className="red mt-3" href={"/bahan?resep=" + r.slug}>
-            Lihat harga bahan →
-          </Link>
+          <Cost r={r} scale={scale} compact />
         </section>
         <section className="stack">
           <h2>Langkah memasak</h2>
@@ -111,113 +106,6 @@ export function Detail({ r }: { r: Recipe }) {
           </div>
         </section>
       </div>
-    </div>
-  );
-}
-export function Shopping() {
-  const [bag, set] = useLocal<Basket>("basket", {}),
-    [done, check] = useLocal<string[]>("bought", []),
-    [status, say] = useState("");
-  const groups = recipes
-    .filter((r) => bag[r.slug])
-    .map((r) => ({
-      r,
-      lines: r.ingredients.map((x, i) => ({
-        id: r.slug + "-" + bag[r.slug] + "-" + i,
-        name: x.name,
-        text: amount(x, bag[r.slug]) + " " + x.name,
-      })),
-    }));
-  const text = groups
-    .map(
-      ({ r, lines }) =>
-        r.title +
-        " · " +
-        bag[r.slug] * r.serves +
-        " porsi\n" +
-        lines
-          .map((x) => (done.includes(x.id) ? "[x] " : "[ ] ") + x.text)
-          .join("\n"),
-    )
-    .join("\n\n");
-  return (
-    <div className="wrap narrow page stack">
-      <h1>Daftar Belanja</h1>
-      {!groups.length ? (
-        <>
-          <p>Daftarmu masih kosong. Tambahkan bahan dari halaman resep.</p>
-          <Link href="/resep" className="primary">
-            Jelajah Resep
-          </Link>
-        </>
-      ) : (
-        <>
-          {groups.map(({ r, lines }) => (
-            <section className="panel" key={r.slug}>
-              <div className="row">
-                <h3>
-                  {r.title} · {bag[r.slug] * r.serves} porsi
-                </h3>
-                <button
-                  aria-label={"Hapus " + r.title}
-                  onClick={() => {
-                    const next = { ...bag };
-                    delete next[r.slug];
-                    set(next);
-                    check(done.filter((v) => !v.startsWith(r.slug + "-")));
-                    say("");
-                  }}
-                >
-                  <Trash2 />
-                </button>
-              </div>
-              {lines.map((x) => (
-                <div className="foodRow" key={x.id}>
-                  <Food name={x.name} />
-                  <label className="line">
-                    <input
-                      type="checkbox"
-                      checked={done.includes(x.id)}
-                      onChange={() => {
-                        say("");
-                        check(toggle(done, x.id));
-                      }}
-                    />
-                    <span>{x.text}</span>
-                  </label>
-                </div>
-              ))}
-            </section>
-          ))}
-          <button
-            className="secondary"
-            onClick={async () => {
-              try {
-                await navigator.clipboard.writeText(text);
-                say("Tersalin");
-              } catch {
-                say("Salin manual");
-              }
-            }}
-          >
-            {status || "Salin daftar"}
-          </button>
-          {status === "Salin manual" && (
-            <textarea
-              aria-label="Isi daftar"
-              readOnly
-              value={text}
-              onFocus={(e) => e.target.select()}
-            />
-          )}
-          <a
-            className="primary"
-            href={"https://wa.me/?text=" + encodeURIComponent(text)}
-          >
-            Bagikan via WhatsApp
-          </a>
-        </>
-      )}
     </div>
   );
 }

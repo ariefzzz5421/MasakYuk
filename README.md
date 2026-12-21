@@ -16,7 +16,7 @@ For browser verification, run `npm start -- -p 3210 -H 127.0.0.1` and in a secon
 - /resep supports q, cepat and simpan query parameters. /resep/[slug] includes portion controls, a checklist, source links and shopping actions.
 - /resep/[slug]/masak supports arrows, horizontal swipes and Escape. The timer tracks a deadline across tab visibility changes. Leaving a step or reloading stops its timer. Step position survives. Elapsed time on completion is for this visit. Sound, vibration and screen wake lock depend on browser support and permissions.
 - /pan and /pan/[slug] show type photos, care advice, source links and recipes. /bandingkan compares two or three pans. The table scrolls inside its own container.
-- /belanja groups items by recipe. Adding the same recipe again with a different portion count replaces that group. WhatsApp opens a prefilled draft.
+- /belanja combines quantities across recipes before rounding up to whole packs. Updating a recipe replaces its portion count. The checklist reduces the remaining budget. Both totals appear in the copied list and WhatsApp draft.
 
 ## Editing
 
@@ -43,3 +43,13 @@ Each record represents an observed Blibli offer per pack, not a national average
 The local market icons in public/toko use the favicons of blibli.com, shopee.co.id, erablue.id, myhartono.com and tokopedia.com via Google's favicon service. The browser loads the local copies.
 
 Run `node tests/prices.cjs` on the production preview to verify price filters, source links, screen widths and the finish/restart interaction.
+
+## Estimasi biaya memasak
+
+Ringkasan pada halaman resep, mode masak, dan layar selesai memakai fungsi estimate di src/data/cost.ts. Setiap baris bahan dihitung sekali. Biaya = harga kemasan × jumlah yang dipakai / isi kemasan, lalu total dibagi jumlah porsi. Pembulatan rupiah hanya untuk tampilan. Bahan tanpa konversi tidak dimasukkan ke subtotal dan diberi tanda. Pilihan taoge menggantikan kangkung dalam estimasi resep dan daftar belanja.
+
+Sesuaikan tabel basis bila ukuran di prices.json berubah. Bobot telur, sayuran, ikat, papan dan takaran dapur adalah asumsi. Ketumbar memakai 6 g per saset, nilai tengah rentang [5–7 g dari penjual](https://www.blibli.com/p/desaku-ketumbar-bubuk-sachet-renceng-12-pcs/ps--BLG-70029-10864). Untuk nasi rumahan, isi harga dan bobot hasil masak menggantikan nasi kemasan. Biaya minyak memakai seluruh takaran, meskipun sebagian mungkin tersisa.
+
+Harga sendiri dan berat atau volume kemasan tersimpan lokal di masakyuk:myPrices untuk semua resep. Harga katalog tetap utuh. Jalankan node tests/cost.cjs dengan server lokal untuk menguji 10 resep, pengali, pilihan sayur, perubahan harga dan reset.
+
+Jalankan node tests/shopping.cjs untuk memeriksa penggabungan bahan, ukuran kemasan, harga pribadi, centang tersimpan, tautan WhatsApp, dan penghapusan resep di /belanja.

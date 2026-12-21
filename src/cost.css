@@ -1,0 +1,191 @@
+.estimate {
+  text-align: left;
+  background: #f9efdd;
+  border: 1px solid #ecddc3;
+  border-radius: 17px;
+  color: #412b18;
+  min-width: 0;
+}
+.compactCost {
+  margin-top: 18px;
+}
+.estimateHead {
+  width: 100%;
+  display: flex;
+  justify-content: flex-start;
+  padding: 13px 15px;
+  text-align: left;
+  gap: 12px;
+  font-size: 13px;
+  line-height: 1.5;
+}
+.estimateHead > svg {
+  color: var(--red);
+}
+.estimateHead > .chevron {
+  margin-left: auto;
+  transition: transform 0.2s;
+}
+.estimateHead[aria-expanded="true"] > .chevron {
+  transform: rotate(180deg);
+}
+.costNumbers {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 12px;
+  align-items: baseline;
+}
+.costNumbers strong {
+  font-size: 19px;
+  letter-spacing: -0.025em;
+}
+.breakdown {
+  padding: 0 16px 8px;
+  font-size: 14px;
+}
+.breakdown p,
+.breakdown small {
+  color: #70523a;
+  line-height: 1.5;
+  font-size: 13px;
+  display: block;
+}
+.breakdown p {
+  margin-bottom: 8px;
+}
+.costLine,
+.costChoice {
+  border-top: 1px solid #e6d4b6;
+  padding: 18px 0;
+}
+.costChoice,
+.costLine > div {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  justify-content: space-between;
+}
+.costChoice {
+  align-items: center;
+  flex-wrap: wrap;
+  font-weight: 650;
+}
+.costLine strong {
+  white-space: nowrap;
+}
+.costLine .costMeta {
+  align-items: center;
+  margin-top: 12px;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.costMeta > div {
+  flex: 1 1 145px;
+  display: grid;
+  gap: 5px;
+}
+.costLine > div:first-child {
+  flex-wrap: wrap;
+  row-gap: 5px;
+}
+.costLine > div > button {
+  border: 1px solid #e2c9a9;
+  background: #fffdf8;
+  border-radius: 24px;
+  padding: 10px 18px;
+  font-weight: 700;
+  color: #9a2a19;
+  min-height: 44px;
+}
+.costLine form {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  gap: 10px;
+  margin-top: 12px;
+}
+.costLine form label {
+  font-size: 13px;
+  font-weight: 650;
+}
+.costLine input {
+  background: white;
+  padding: 8px;
+  min-height: 44px;
+  border-radius: 10px;
+  border: 1px solid #ddc29d;
+  font-size: 16px;
+  width: 100%;
+  display: block;
+  margin-top: 6px;
+}
+.costLine form :is(small, button) {
+  grid-column: 1/-1;
+}
+@media (max-width: 470px) {
+  .estimateHead {
+    gap: 8px;
+    padding: 11px;
+  }
+  .estimateHead > svg:first-child {
+    display: none;
+  }
+  .costNumbers {
+    gap: 0 8px;
+  }
+  .costNumbers strong {
+    font-size: 18px;
+  }
+  .breakdown {
+    padding-inline: 12px;
+  }
+}
+
+.costMeta button:hover,
+.costMeta button[aria-expanded="true"] {
+  background: #ffdfcb;
+}
+.costLine form {
+  gap: 14px;
+  margin-top: 18px;
+  border-top: 1px dashed #dec5a7;
+  padding-top: 16px;
+}
+.costLine form button.red {
+  padding: 8px 12px;
+  border-radius: 18px;
+  line-height: 1.5;
+}
+.costLine form label {
+  align-self: end;
+}
+.costChoice select {
+  min-width: 145px;
+}
+.costLine .costMeta button {
+  margin-left: auto;
+}
+.breakdown p {
+  margin-bottom: 16px;
+}
+.estimateHead {
+  padding-block: 16px;
+}
+.costNumbers {
+  gap: 4px 12px;
+}
+.breakdown {
+  container-type: inline-size;
+}
+@container (max-width:320px) {
+  .costChoice {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+  }
+  .costChoice select {
+    width: 100%;
+  }
+  .costLine form {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

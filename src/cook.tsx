@@ -1,4 +1,5 @@
 "use client";
+import { Cost } from "./cost";
 import { Finish } from "./finish";
 import { Demo } from "./demo";
 import { Food } from "./food";
@@ -147,7 +148,12 @@ export function Cook({ r }: { r: Recipe }) {
   }, [r.slug]);
   useEffect(() => {
     function keys(e: KeyboardEvent) {
-      if (document.querySelector("dialog[open]")) return;
+      if (
+        document.querySelector("dialog[open]") ||
+        e.target instanceof HTMLInputElement ||
+        e.target instanceof HTMLSelectElement
+      )
+        return;
       if (e.key === "Escape") router.push(url);
       if (e.key === "ArrowRight") move(1);
       if (e.key === "ArrowLeft") move(-1);
@@ -164,6 +170,7 @@ export function Cook({ r }: { r: Recipe }) {
           steps={r.steps.length}
           serves={scale * r.serves}
         />
+        <Cost r={r} scale={scale} />
         <button
           className="primary"
           onClick={() => {
@@ -227,6 +234,7 @@ export function Cook({ r }: { r: Recipe }) {
         )}
         {s.seconds && <Timer duration={s.seconds} />}
       </section>
+      <Cost r={r} scale={scale} />
       <details className="panel">
         <summary>Daftar bahan · {scale * r.serves} porsi</summary>
         <Ingredients r={r} />

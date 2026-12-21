@@ -1,4 +1,4 @@
-import { Shopping } from "@/detail";
+import { Shopping } from "@/shopping";
 import { brand } from "@/data/config";
 import { Suspense } from "react";
 export const metadata = {
