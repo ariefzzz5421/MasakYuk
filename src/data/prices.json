@@ -181,6 +181,17 @@
     "url": "https://www.blibli.com/brand/desaku?page=2&start=40"
   },
   {
+    "name": "Kunyit bubuk",
+    "category": "Bumbu",
+    "size": "Desaku · 1 sachet",
+    "price": 1750,
+    "seller": "Toko Andir 77",
+    "checkedAt": "2026-12-22",
+    "url": "https://www.tokopedia.com/tokoandir/etalase/bumbu-masak-instan",
+    "store": "Tokopedia",
+    "lite": true
+  },
+  {
     "name": "Ketumbar bubuk",
     "category": "Bumbu",
     "size": "Desaku · 12 saset",
@@ -188,6 +199,17 @@
     "seller": "ZIPP! · Jakarta Barat",
     "checkedAt": "2026-12-21",
     "url": "https://www.blibli.com/jual/desaku-ketumbar-bubuk-sachet"
+  },
+  {
+    "name": "Ketumbar bubuk",
+    "category": "Bumbu",
+    "size": "Desaku · 1 sachet",
+    "price": 1750,
+    "seller": "Toko Andir 77",
+    "checkedAt": "2026-12-22",
+    "url": "https://www.tokopedia.com/tokoandir/etalase/bumbu-masak-instan",
+    "store": "Tokopedia",
+    "lite": true
   },
   {
     "name": "Cabai merah",
@@ -291,6 +313,17 @@
     "seller": "ZIPP! · Jakarta Barat",
     "checkedAt": "2026-12-21",
     "url": "https://www.blibli.com/jual/terasi-abc"
+  },
+  {
+    "name": "Terasi",
+    "category": "Bumbu",
+    "size": "ABC satuan · 4,2 g",
+    "price": 500,
+    "seller": "MALEKA GROCERY",
+    "checkedAt": "2026-12-22",
+    "url": "https://www.tokopedia.com/malekagrocery/page/2",
+    "store": "Tokopedia",
+    "lite": true
   },
   {
     "name": "Gula pasir",
@@ -491,6 +524,283 @@
     "seller": "Alicia Homeware Shop · Jakarta Pusat",
     "checkedAt": "2026-12-22",
     "url": "https://www.tokopedia.com/p/makanan-minuman/sayur/tahu-tempe",
+    "store": "Tokopedia"
+  },
+  {
+    "name": "Bumbu racik",
+    "category": "Bumbu",
+    "size": "Indofood · 1 sachet",
+    "price": 2450,
+    "seller": "Danish Mart",
+    "checkedAt": "2026-12-22",
+    "url": "https://www.tokopedia.com/pentagondigital",
+    "store": "Tokopedia",
+    "lite": true
+  },
+  {
+    "name": "Saus sambal",
+    "category": "Bumbu",
+    "size": "ABC · 135 ml",
+    "price": 8000,
+    "seller": "JESS COLL",
+    "checkedAt": "2026-12-22",
+    "url": "https://www.tokopedia.com/jesscoll",
+    "store": "Tokopedia",
+    "lite": true
+  },
+  {
+    "name": "Vanili bubuk",
+    "category": "Bumbu",
+    "size": "Garuda · 1 sachet",
+    "price": 550,
+    "seller": "Toko Andir 77",
+    "checkedAt": "2026-12-22",
+    "url": "https://www.tokopedia.com/tokoandir/etalase/bahan-baking-roti-dan-kue",
+    "store": "Tokopedia",
+    "lite": true
+  },
+  {
+    "name": "Ragi instan",
+    "category": "Pokok",
+    "size": "Fermipan · 11 g",
+    "price": 7150,
+    "seller": "Indeks Fermipan",
+    "checkedAt": "2026-12-22",
+    "url": "https://www.tokopedia.com/find/ragi-instan-fermipan?page=7",
+    "store": "Tokopedia",
+    "lite": true
+  },
+  {
+    "name": "Kopi sachet",
+    "category": "Pokok",
+    "size": "Kapal Api Special Mix · 25 g",
+    "price": 2100,
+    "seller": "Indeks Kapal Api sachet",
+    "checkedAt": "2026-12-22",
+    "url": "https://www.tokopedia.com/find/kopi-kapal-api-special-mix-sachet?page=4",
+    "store": "Tokopedia",
+    "lite": true
+  },
+  {
+    "name": "Susu UHT",
+    "category": "Pokok",
+    "size": "Ultra Milk · 250 ml",
+    "price": 9000,
+    "seller": "Indeks Ultra Milk 250 ml",
+    "checkedAt": "2026-12-22",
+    "url": "https://www.tokopedia.com/find/ultra-milk-250ml?page=3",
+    "store": "Tokopedia",
+    "lite": true
+  },
+  {
+    "name": "Keju cheddar",
+    "category": "Pokok",
+    "size": "Kraft · 30 g",
+    "price": 7700,
+    "seller": "Indeks Kraft 30 g",
+    "checkedAt": "2026-12-22",
+    "url": "https://www.tokopedia.com/find/kraft-cheddar-cheese",
+    "store": "Tokopedia",
+    "lite": true
+  },
+  {
+    "name": "Daging sapi giling",
+    "category": "Protein",
+    "size": "Hijrahfood · 250 g",
+    "price": 35500,
+    "seller": "Hijrahfood Meatshop Hub",
+    "checkedAt": "2026-12-22",
+    "url": "https://www.tokopedia.com/hijrahfood-meatshop-hub/etalase/daging-utuh-giling-iga",
+    "store": "Tokopedia"
+  },
+  {
+    "name": "Ikan lele",
+    "category": "Protein",
+    "size": "Bersih · 500 g",
+    "price": 23000,
+    "seller": "Supplier Seafood Laris",
+    "checkedAt": "2026-12-22",
+    "url": "https://www.tokopedia.com/supplierseafoodlaris",
+    "store": "Tokopedia"
+  },
+  {
+    "name": "Sawi putih",
+    "category": "Sayur",
+    "size": "Segar · 500 g",
+    "price": 7500,
+    "seller": "Indeks sawi putih",
+    "checkedAt": "2026-12-22",
+    "url": "https://www.tokopedia.com/find/sayur-sawi?page=8",
+    "store": "Tokopedia"
+  },
+  {
+    "name": "Sawi hijau",
+    "category": "Sayur",
+    "size": "Caisim · 250 g",
+    "price": 4900,
+    "seller": "Market86",
+    "checkedAt": "2026-12-22",
+    "url": "https://www.tokopedia.com/find/sayur-sawi?page=8",
+    "store": "Tokopedia"
+  },
+  {
+    "name": "Jahe putih",
+    "category": "Bumbu",
+    "size": "Segar · 250 g",
+    "price": 7600,
+    "seller": "Indeks jahe segar",
+    "checkedAt": "2026-12-22",
+    "url": "https://www.tokopedia.com/find/jahe-segar?page=28",
+    "store": "Tokopedia"
+  },
+  {
+    "name": "Kemiri",
+    "category": "Bumbu",
+    "size": "Utuh · 100 g",
+    "price": 14250,
+    "seller": "Indeks kemiri",
+    "checkedAt": "2026-12-22",
+    "url": "https://www.tokopedia.com/find/kemiri-bumbu?page=3",
+    "store": "Tokopedia"
+  },
+  {
+    "name": "Serai",
+    "category": "Bumbu",
+    "size": "Segar · 250 g",
+    "price": 10000,
+    "seller": "Indeks serai",
+    "checkedAt": "2026-12-22",
+    "url": "https://www.tokopedia.com/find/serai?page=45",
+    "store": "Tokopedia"
+  },
+  {
+    "name": "Lengkuas",
+    "category": "Bumbu",
+    "size": "Segar · 1 kg",
+    "price": 14000,
+    "seller": "Saaasho",
+    "checkedAt": "2026-12-22",
+    "url": "https://www.tokopedia.com/petanidesa17/etalase/all",
+    "store": "Tokopedia"
+  },
+  {
+    "name": "Jeruk nipis",
+    "category": "Bumbu",
+    "size": "500 g",
+    "price": 18000,
+    "seller": "PASAR REMPAH",
+    "checkedAt": "2026-12-22",
+    "url": "https://www.tokopedia.com/pasar-rempah/product",
+    "store": "Tokopedia"
+  },
+  {
+    "name": "Brokoli",
+    "category": "Sayur",
+    "size": "Lokal · 500 g",
+    "price": 23000,
+    "seller": "Indeks brokoli",
+    "checkedAt": "2026-12-22",
+    "url": "https://www.tokopedia.com/find/brokoli-500-gram?utm_source=google&utm_medium=organic&utm_campaign=find",
+    "store": "Tokopedia"
+  },
+  {
+    "name": "Buncis",
+    "category": "Sayur",
+    "size": "Value · 250 g",
+    "price": 6000,
+    "seller": "Warung Wahaji",
+    "checkedAt": "2026-12-22",
+    "url": "https://www.tokopedia.com/warungwahaji",
+    "store": "Tokopedia"
+  },
+  {
+    "name": "Kacang panjang",
+    "category": "Sayur",
+    "size": "Value · 250 g",
+    "price": 5000,
+    "seller": "Warung Wahaji",
+    "checkedAt": "2026-12-22",
+    "url": "https://www.tokopedia.com/warungwahaji",
+    "store": "Tokopedia"
+  },
+  {
+    "name": "Terong ungu",
+    "category": "Sayur",
+    "size": "Segar · 500 g",
+    "price": 15000,
+    "seller": "Hasil laut pasar serpong",
+    "checkedAt": "2026-12-22",
+    "url": "https://www.tokopedia.com/hasil-laut-pasar-serpong/etalase/sayuran-segar",
+    "store": "Tokopedia"
+  },
+  {
+    "name": "Labu siam",
+    "category": "Sayur",
+    "size": "500 g",
+    "price": 11500,
+    "seller": "Indeks labu siam",
+    "checkedAt": "2026-12-22",
+    "url": "https://www.tokopedia.com/find/labu-siam?page=34",
+    "store": "Tokopedia"
+  },
+  {
+    "name": "Oyong",
+    "category": "Sayur",
+    "size": "Segar · 500 g",
+    "price": 7000,
+    "seller": "vinkamila@store online",
+    "checkedAt": "2026-12-22",
+    "url": "https://www.tokopedia.com/vinkamila/page/2",
+    "store": "Tokopedia"
+  },
+  {
+    "name": "Jamur tiram",
+    "category": "Sayur",
+    "size": "Fresh · 250 g",
+    "price": 10500,
+    "seller": "Indeks jamur tiram",
+    "checkedAt": "2026-12-22",
+    "url": "https://www.tokopedia.com/find/jamur-tiram?page=8",
+    "store": "Tokopedia"
+  },
+  {
+    "name": "Teh celup",
+    "category": "Pokok",
+    "size": "SariWangi · isi 25",
+    "price": 9500,
+    "seller": "Indeks SariWangi",
+    "checkedAt": "2026-12-22",
+    "url": "https://www.tokopedia.com/find/teh-celup-sariwangi-isi-25?utm_source=google&utm_medium=organic&utm_campaign=find",
+    "store": "Tokopedia"
+  },
+  {
+    "name": "Kacang tanah",
+    "category": "Pokok",
+    "size": "Kupas mentah · 500 g",
+    "price": 28000,
+    "seller": "Indeks kacang tanah",
+    "checkedAt": "2026-12-22",
+    "url": "https://www.tokopedia.com/find/kacang-tanah-500-gram",
+    "store": "Tokopedia"
+  },
+  {
+    "name": "Kerupuk udang",
+    "category": "Pokok",
+    "size": "Jumbo Sidoarjo · 500 g",
+    "price": 32000,
+    "seller": "WinGrosirJaya168",
+    "checkedAt": "2026-12-22",
+    "url": "https://www.tokopedia.com/wingrosirjaya/etalase/bahan-mentah",
+    "store": "Tokopedia"
+  },
+  {
+    "name": "Soun",
+    "category": "Pokok",
+    "size": "Naga Longkou · 250 g",
+    "price": 11000,
+    "seller": "Toko Andir 77",
+    "checkedAt": "2026-12-22",
+    "url": "https://www.tokopedia.com/tokoandir/etalase/mie-bihun-soun-miesoa-kwetiaw-mentah",
     "store": "Tokopedia"
   }
 ]

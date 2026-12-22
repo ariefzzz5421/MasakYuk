@@ -24,7 +24,7 @@ const { chromium } = require("playwright"),
     }
     await p.goto(root + "/bahan");
     await p.locator(".grocery").first().waitFor();
-    assert.equal(await p.locator(".grocery").count(), 51);
+    assert.equal(await p.locator(".grocery").count(), 81);
     for (const width of [360, 390, 768, 900, 1024, 1280, 1440]) {
       await p.setViewportSize({ width, height: 844 });
       await check();
