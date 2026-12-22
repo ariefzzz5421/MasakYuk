@@ -39,7 +39,13 @@ const basis: Record<string, Basis> = {
   goreng: [250, "g", { sdm: 5 }],
   merica: [1000, "g", { sdt: 2.3 }],
 };
-const catalog = new Map(prices.map((item) => [foodId(item.name), item]));
+// Recipe cost uses the standard pack; lite variants are catalog-only so a
+// small sachet never skews the per-recipe estimate.
+const catalog = new Map(
+  prices
+    .filter((item) => !("lite" in item && item.lite === true))
+    .map((item) => [foodId(item.name), item]),
+);
 export type Overrides = Record<string, { price: number; pack: number }>;
 export function estimate(
   r: Recipe,

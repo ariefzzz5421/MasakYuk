@@ -9,6 +9,17 @@
     "url": "https://www.blibli.com/jual/telor-ayam-negeri-curah-1-kg"
   },
   {
+    "name": "Telur ayam",
+    "category": "Protein",
+    "size": "Negeri · 500 g",
+    "price": 24000,
+    "seller": "Indeks telur negeri",
+    "checkedAt": "2026-12-22",
+    "url": "https://www.tokopedia.com/find/telur-ayam-negeri?page=6",
+    "store": "Tokopedia",
+    "lite": true
+  },
+  {
     "name": "Desaku bawang putih bubuk",
     "category": "Bumbu",
     "size": "6 g",
@@ -45,6 +56,17 @@
     "url": "https://www.blibli.com/jual/minyak-bimoli-1-liter"
   },
   {
+    "name": "Minyak goreng",
+    "category": "Pokok",
+    "size": "Rose Brand · 500 ml",
+    "price": 17500,
+    "seller": "OS Online Sembako",
+    "checkedAt": "2026-12-22",
+    "url": "https://www.tokopedia.com/os-online-sembako/etalase/sold?sort=7",
+    "store": "Tokopedia",
+    "lite": true
+  },
+  {
     "name": "Bawang prei",
     "category": "Sayur",
     "size": "1 kg",
@@ -70,6 +92,17 @@
     "seller": "Indeks Cap 3 Ayam",
     "checkedAt": "2026-12-21",
     "url": "https://www.blibli.com/brand/cap-3-ayam"
+  },
+  {
+    "name": "Mie telur",
+    "category": "Pokok",
+    "size": "Burung Dara · 140 g",
+    "price": 7900,
+    "seller": "Instan Grosir",
+    "checkedAt": "2026-12-22",
+    "url": "https://www.tokopedia.com/instan-grosir/etalase/all/page/4",
+    "store": "Tokopedia",
+    "lite": true
   },
   {
     "name": "Kol putih",
@@ -99,6 +132,17 @@
     "url": "https://www.blibli.com/jual/kecap-bango-135ml"
   },
   {
+    "name": "Kecap manis",
+    "category": "Bumbu",
+    "size": "Bango pouch · 60 ml",
+    "price": 6000,
+    "seller": "Indeks Bango 60 ml",
+    "checkedAt": "2026-12-22",
+    "url": "https://www.tokopedia.com/find/kecap-bango-60ml?utm_source=google&utm_medium=organic&utm_campaign=find",
+    "store": "Tokopedia",
+    "lite": true
+  },
+  {
     "name": "Ayam broiler",
     "category": "Protein",
     "size": "8 potong · 800–900 g",
@@ -115,6 +159,17 @@
     "seller": "TIPTOP · Jakarta Timur",
     "checkedAt": "2026-12-21",
     "url": "https://www.blibli.com/jual/aqua-1500-ml-eceran"
+  },
+  {
+    "name": "Air mineral",
+    "category": "Pokok",
+    "size": "AQUA · 600 ml",
+    "price": 5000,
+    "seller": "Indeks Aqua 600 ml",
+    "checkedAt": "2026-12-22",
+    "url": "https://www.tokopedia.com/find/aqua-botol-600-ml?page=4",
+    "store": "Tokopedia",
+    "lite": true
   },
   {
     "name": "Kunyit bubuk",
@@ -189,6 +244,28 @@
     "url": "https://www.blibli.com/jual/tepung-segitiga-biru-kemasan-1-kilo"
   },
   {
+    "name": "Tepung terigu",
+    "category": "Pokok",
+    "size": "Segitiga Biru · 500 g",
+    "price": 10800,
+    "seller": "Indeks Segitiga Biru 500 g",
+    "checkedAt": "2026-12-22",
+    "url": "https://www.tokopedia.com/find/segitiga-biru-500-gram?utm_source=google&utm_medium=organic&utm_campaign=find",
+    "store": "Tokopedia",
+    "lite": true
+  },
+  {
+    "name": "Tepung terigu",
+    "category": "Pokok",
+    "size": "Kompas · 250 g",
+    "price": 5000,
+    "seller": "Indeks tepung Kompas",
+    "checkedAt": "2026-12-22",
+    "url": "https://www.tokopedia.com/find/tepung-terigu-kompas",
+    "store": "Tokopedia",
+    "lite": true
+  },
+  {
     "name": "Wortel",
     "category": "Sayur",
     "size": "Lokal · 500 g",
@@ -223,6 +300,17 @@
     "seller": "Farmers Market · Jakarta Selatan",
     "checkedAt": "2026-12-21",
     "url": "https://www.blibli.com/jual/gula-pasir-1-kg-gulaku"
+  },
+  {
+    "name": "Gula pasir",
+    "category": "Pokok",
+    "size": "Bunga Tebu · 500 g",
+    "price": 12750,
+    "seller": "Indeks gula 500 g",
+    "checkedAt": "2026-12-22",
+    "url": "https://www.tokopedia.com/find/gula-pasir-500-gram",
+    "store": "Tokopedia",
+    "lite": true
   },
   {
     "name": "Bayam hijau",
@@ -286,5 +374,123 @@
     "seller": "SayurWoori · Jakarta Pusat",
     "checkedAt": "2026-12-21",
     "url": "https://www.blibli.com/jual/toge-biasa-1-kg"
+  },
+  {
+    "name": "Beras",
+    "category": "Pokok",
+    "size": "Rojolele · 1 kg",
+    "price": 20999,
+    "seller": "Indeks beras 1 kg",
+    "checkedAt": "2026-12-22",
+    "url": "https://www.tokopedia.com/find/beras-1-kg?page=29",
+    "store": "Tokopedia",
+    "lite": true
+  },
+  {
+    "name": "Margarin",
+    "category": "Pokok",
+    "size": "Blue Band sachet · 20 g",
+    "price": 2000,
+    "seller": "Indeks Blue Band sachet",
+    "checkedAt": "2026-12-22",
+    "url": "https://www.tokopedia.com/find/blueband?page=9",
+    "store": "Tokopedia",
+    "lite": true
+  },
+  {
+    "name": "Santan instan",
+    "category": "Bumbu",
+    "size": "Kara · 65 ml",
+    "price": 6490,
+    "seller": "Indeks santan Kara",
+    "checkedAt": "2026-12-22",
+    "url": "https://www.tokopedia.com/find/santan-kara-promo",
+    "store": "Tokopedia",
+    "lite": true
+  },
+  {
+    "name": "Susu kental manis",
+    "category": "Pokok",
+    "size": "Indomilk sachet · 37 g",
+    "price": 3000,
+    "seller": "Indeks SKM sachet",
+    "checkedAt": "2026-12-22",
+    "url": "https://www.tokopedia.com/find/sachet-susu-kental-manis?page=4",
+    "store": "Tokopedia",
+    "lite": true
+  },
+  {
+    "name": "Bihun jagung",
+    "category": "Pokok",
+    "size": "Cap Tanam Jagung · 160 g",
+    "price": 6500,
+    "seller": "Toko Andir 77",
+    "checkedAt": "2026-12-22",
+    "url": "https://www.tokopedia.com/tokoandir/etalase/mie-bihun-soun-miesoa-kwetiaw-mentah",
+    "store": "Tokopedia",
+    "lite": true
+  },
+  {
+    "name": "Royco kaldu ayam",
+    "category": "Bumbu",
+    "size": "Sachet · 9 g",
+    "price": 1195,
+    "seller": "Indeks Royco sachet",
+    "checkedAt": "2026-12-22",
+    "url": "https://www.tokopedia.com/find/royco-kaldu-ayam?page=6",
+    "store": "Tokopedia",
+    "lite": true
+  },
+  {
+    "name": "Masako kaldu ayam",
+    "category": "Bumbu",
+    "size": "Renceng · 12 sachet",
+    "price": 6900,
+    "seller": "caffeinary.idn",
+    "checkedAt": "2026-12-22",
+    "url": "https://www.tokopedia.com/caffeinaryid",
+    "store": "Tokopedia",
+    "lite": true
+  },
+  {
+    "name": "Tepung bumbu",
+    "category": "Bumbu",
+    "size": "Sajiku Serbaguna · 80 g",
+    "price": 4500,
+    "seller": "Indeks Sajiku",
+    "checkedAt": "2026-12-22",
+    "url": "https://www.tokopedia.com/find/sajiku-tepung-bumbu?page=4",
+    "store": "Tokopedia",
+    "lite": true
+  },
+  {
+    "name": "Saus tiram",
+    "category": "Bumbu",
+    "size": "Saori · 133 ml",
+    "price": 15000,
+    "seller": "Indeks Saori 133 ml",
+    "checkedAt": "2026-12-22",
+    "url": "https://www.tokopedia.com/find/saus-tiram-saori?page=3",
+    "store": "Tokopedia"
+  },
+  {
+    "name": "Cabai rawit merah",
+    "category": "Bumbu",
+    "size": "Pack · 230–250 g",
+    "price": 32500,
+    "seller": "Indeks cabai Blibli",
+    "checkedAt": "2026-12-22",
+    "url": "https://www.blibli.com/inspirasi/resep/ayam-bumbu-hitam",
+    "store": "Blibli"
+  },
+  {
+    "name": "Tahu putih",
+    "category": "Protein",
+    "size": "Kotak kecil · isi 5 pcs",
+    "price": 9000,
+    "seller": "Alicia Homeware Shop · Jakarta Pusat",
+    "checkedAt": "2026-12-22",
+    "url": "https://www.tokopedia.com/p/makanan-minuman/sayur/tahu-tempe",
+    "store": "Tokopedia"
   }
 ]

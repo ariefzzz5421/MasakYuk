@@ -24,7 +24,7 @@ const { chromium } = require("playwright"),
     }
     await p.goto(root + "/bahan");
     await p.locator(".grocery").first().waitFor();
-    assert.equal(await p.locator(".grocery").count(), 32);
+    assert.equal(await p.locator(".grocery").count(), 51);
     for (const width of [360, 390, 768, 900, 1024, 1280, 1440]) {
       await p.setViewportSize({ width, height: 844 });
       await check();
@@ -35,7 +35,7 @@ const { chromium } = require("playwright"),
     assert.equal(await p.locator(".grocery").count(), 1);
     await p.getByLabel("Cari bahan atau merek").fill("");
     await p.getByLabel("Filter resep").selectOption("telur-dadar-sayur");
-    assert.equal(await p.locator(".grocery").count(), 8);
+    assert.equal(await p.locator(".grocery").count(), 10);
     await p.getByRole("button", { name: "Bumbu", exact: true }).click();
     assert.equal(await p.locator(".grocery").count(), 3);
     await p.setViewportSize({ width: 674, height: 844 });

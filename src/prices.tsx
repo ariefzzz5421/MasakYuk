@@ -1,13 +1,25 @@
 "use client";
 import { useState } from "react";
 import { useSearchParams } from "next/navigation";
-import { Search, CalendarDays, LayoutGrid, Drumstick, Carrot, Leaf, Wheat } from "lucide-react";
+import { Search, CalendarDays, LayoutGrid, Drumstick, Carrot, Leaf, Wheat, Package } from "lucide-react";
 import { Market, MarketLite, dateID, shopeeSearchUrl } from "./market";
 import { foodId } from "./data/food-id";
 import { Food } from "./food";
 import { recipes } from "./data/recipes";
 import { rupiah } from "./data/pans";
-import data from "./data/prices.json";
+import rawData from "./data/prices.json";
+type PriceItem = {
+  name: string;
+  category: string;
+  size: string;
+  price: number;
+  seller: string;
+  checkedAt: string;
+  url: string;
+  store?: string;
+  lite?: boolean;
+};
+const data = rawData as PriceItem[];
 const categories = ["Semua", "Protein", "Sayur", "Bumbu", "Pokok"];
 const categoryIcons = [LayoutGrid, Drumstick, Carrot, Leaf, Wheat];
 export function Prices() {
@@ -19,18 +31,20 @@ export function Prices() {
 function Catalog({ initial }: { initial: string }) {
   const [search, setSearch] = useState(""),
     [section, setSection] = useState("Semua"),
-    [slug, setSlug] = useState(initial);
+    [slug, setSlug] = useState(initial),
+    [liteOnly, setLiteOnly] = useState(false);
   const dish = recipes.find((r) => r.slug === slug);
   const items = data.filter(
     (x) =>
       (section === "Semua" || x.category === section) &&
+      (!liteOnly || x.lite) &&
       (!dish ||
         dish.ingredients.some(
           (item) =>
             foodId(item.name) === foodId(x.name) ||
             (x.name === "Taoge" && item.name.includes("taoge")),
         )) &&
-      [x.name, x.size, x.seller]
+      [x.name, x.size, x.seller, x.store || "Blibli", x.lite ? "lite kecil sachet" : ""]
         .join(" ")
         .toLowerCase()
         .includes(search.trim().toLowerCase()),
@@ -40,6 +54,7 @@ function Catalog({ initial }: { initial: string }) {
     setSearch("");
     setSection("Semua");
     setSlug("");
+    setLiteOnly(false);
   }
   return (
     <>
@@ -82,6 +97,14 @@ function Catalog({ initial }: { initial: string }) {
             </button>
           );
         })}
+        <button
+          className="secondary liteToggle"
+          aria-pressed={liteOnly}
+          onClick={() => setLiteOnly(!liteOnly)}
+        >
+          <Package aria-hidden size={17} />
+          Kemasan kecil
+        </button>
       </div>
       <div className="catalogInfo">
         <strong role="status">{items.length} bahan</strong>
@@ -95,24 +118,40 @@ function Catalog({ initial }: { initial: string }) {
       {items.length ? (
         <div className="groceryGrid">
           {items.map((item) => (
-            <section className="grocery" key={item.name}>
+            <section className="grocery" key={item.name + item.size + (item.store || "")}>
               <div className="groceryTop">
                 <Food name={item.name} />
                 <div>
                   <h3>{item.name}</h3>
-                  <span>{item.size}</span>
+                  <span>
+                    {item.size}
+                    {item.lite && (
+                      <em className="liteBadge">Kemasan kecil</em>
+                    )}
+                  </span>
                 </div>
               </div>
               <strong>{rupiah(item.price)}</strong>
               {dates.length > 1 && (
                 <small>Dicek {dateID(item.checkedAt)}</small>
               )}
-              <Market store="Blibli" seller={item.seller} url={item.url} />
-              <MarketLite
-                store="Shopee"
-                url={shopeeSearchUrl(item.name)}
-                label="Cari bahan ini di Shopee"
-              />
+              <Market store={item.store || "Blibli"} seller={item.seller} url={item.url} />
+              {item.store === "Shopee" ? (
+                <MarketLite
+                  store="Tokopedia"
+                  url={
+                    "https://www.tokopedia.com/search?q=" +
+                    encodeURIComponent(item.name + " " + item.size)
+                  }
+                  label="Cari bahan ini di Tokopedia"
+                />
+              ) : (
+                <MarketLite
+                  store="Shopee"
+                  url={shopeeSearchUrl(item.name)}
+                  label="Cari bahan ini di Shopee"
+                />
+              )}
             </section>
           ))}
         </div>
