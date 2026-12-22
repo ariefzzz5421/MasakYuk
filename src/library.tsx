@@ -15,6 +15,9 @@ import {
   Flame,
   ChevronLeft,
   ChevronRight,
+  Drumstick,
+  Gauge,
+  CookingPot as PanIcon,
 } from "lucide-react";
 import { recipes, Recipe } from "./data/recipes";
 import { pans } from "./data/pans";
@@ -36,7 +39,7 @@ export function Cards({ items }: { items: Recipe[] }) {
               {r.source && (
                 <span className="sourceBadge">
                   <InstagramIcon size={16} />
-                  @resepsatset_rudy
+                  @{r.account}
                 </span>
               )}
             </div>
@@ -223,7 +226,11 @@ function Filters({
         />
       </div>
       <div className="filters">
-        {options.map(([label, ...values], i) => (
+        {options.map(([label, ...values], i) => {
+          const Icon = [Drumstick, Clock3, Wallet, Gauge, PanIcon][i];
+          return (
+          <label className="filterField" key={label}>
+            <Icon aria-hidden size={17} />
           <select
             key={label}
             aria-label={label}
@@ -237,7 +244,9 @@ function Filters({
               <option key={v}>{v}</option>
             ))}
           </select>
-        ))}
+          </label>
+          );
+        })}
         <button
           className="red"
           onClick={() => {

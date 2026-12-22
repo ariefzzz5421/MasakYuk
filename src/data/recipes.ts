@@ -1,10 +1,16 @@
 import { photo } from "./config";
 import { recipePhotos } from "./recipe-photos";
 type Step = [string, string, string, number?];
-// Curated recipes adapted from the official @resepsatset_rudy Instagram
-// captions; `source` is the exact reel and the dish photo is cropped from
-// that reel's thumbnail, credited on the detail page and recipe cards.
-type Curated = { source: string };
+// Curated recipes adapted from the credited creators' Instagram captions;
+// `source` is the exact reel when verified, otherwise the creator profile.
+// `photo: true` means the dish photo is cropped from that reel's thumbnail.
+// `groups` names the ingredient breakdown exactly as the caption groups it.
+type Curated = {
+  account: string;
+  source: string;
+  photo?: boolean;
+  groups?: string[];
+};
 function recipe(
   i: number,
   title: string,
@@ -21,7 +27,7 @@ function recipe(
 ) {
   const slug = title.toLowerCase().replaceAll(" ", "-");
   return {
-    ...(curated
+    ...(curated?.photo
       ? { image: recipePhotos[slug], imageSourceUrl: curated.source }
       : photo(i)),
     slug,
@@ -37,6 +43,7 @@ function recipe(
     source:
       curated?.source ??
       (i === 0 ? "https://www.instagram.com/reel/DgjKXzCCWOf/" : undefined),
+    account: curated?.account ?? (i === 0 ? "resepsatset_rudy" : undefined),
     ingredients: items.split("|").flatMap((group, g) =>
       group.split(",").map((line) => {
         const [amount, unit, ...words] = line.trim().split(" ");
@@ -45,9 +52,10 @@ function recipe(
           unit,
           name: words.join(" "),
           group:
-            curated || i === 0
+            curated?.groups?.[g] ??
+            (curated || i === 0
               ? "Bahan " + (g + 1)
-              : ["Bahan utama", "Bumbu & pelengkap"][g],
+              : ["Bahan utama", "Bumbu & pelengkap"][g]),
         };
       }),
     ),
@@ -405,6 +413,11 @@ export const recipes = [
   // Curated from the official @resepsatset_rudy Instagram captions
   // (checked 2026-12-22). Amounts follow the captions; steps are
   // rewritten in short form. Time and servings are editorial estimates.
+  // The four recipes after Kering Tempe come from other creators:
+  // @martinpraja and @dapurade50 captions were read from the exact reel
+  // (photo from its thumbnail); @hendrikpyong and @adekoerniawan_s amounts
+  // were quoted from their Instagram captions in the articles checked
+  // 2026-12-22, so credit links to the creator profile, not a guessed reel.
   recipe(
     20,
     "Sambal Hijau Padang",
@@ -423,7 +436,7 @@ export const recipes = [
       ["Bumbui terakhir", "Matikan api, masukkan Desaku bawang putih bubuk dan aduk rata. Sajikan.", "9"],
     ],
     false,
-    { source: "https://www.instagram.com/reel/DLqsiLkvy5B/" },
+    { account: "resepsatset_rudy", photo: true, source: "https://www.instagram.com/reel/DLqsiLkvy5B/" },
   ),
   recipe(
     21,
@@ -443,7 +456,7 @@ export const recipes = [
       ["Masukkan kol", "Masukkan kol, aduk sesaat hingga cukup matang. Angkat dan sajikan.", "9", 60],
     ],
     false,
-    { source: "https://www.instagram.com/reel/DKTVFMxPzW1/" },
+    { account: "resepsatset_rudy", photo: true, source: "https://www.instagram.com/reel/DKTVFMxPzW1/" },
   ),
   recipe(
     22,
@@ -463,7 +476,7 @@ export const recipes = [
       ["Sajikan", "Masukkan sisa tomat dan daun bawang, masak sebentar lalu hidangkan.", "34", 60],
     ],
     false,
-    { source: "https://www.instagram.com/reel/DLlosYBvB-O/" },
+    { account: "resepsatset_rudy", photo: true, source: "https://www.instagram.com/reel/DLlosYBvB-O/" },
   ),
   recipe(
     23,
@@ -483,7 +496,7 @@ export const recipes = [
       ["Peras jeruk limau", "Potong jeruk limau, buang bijinya, peras ke cobek. Masukkan juga kulitnya dan ulek sambil diratakan. Hidangkan.", "8"],
     ],
     false,
-    { source: "https://www.instagram.com/reel/DP2q-W2j1Eq/" },
+    { account: "resepsatset_rudy", photo: true, source: "https://www.instagram.com/reel/DP2q-W2j1Eq/" },
   ),
   recipe(
     24,
@@ -504,7 +517,7 @@ export const recipes = [
       ["Kentalkan kuah", "Lanjutkan memasak sampai ayam matang dan kekentalan kuah sesuai selera. Hidangkan.", "0", 300],
     ],
     false,
-    { source: "https://www.instagram.com/reel/DHaTFndTzhZ/" },
+    { account: "resepsatset_rudy", photo: true, source: "https://www.instagram.com/reel/DHaTFndTzhZ/" },
   ),
   recipe(
     25,
@@ -523,7 +536,7 @@ export const recipes = [
       ["Goreng setengah matang", "Langsung goreng dalam minyak panas sampai setengah matang, jangan sampai kering. Hidangkan.", "5", 180],
     ],
     false,
-    { source: "https://www.instagram.com/reel/De1X0WPS_Cb/" },
+    { account: "resepsatset_rudy", photo: true, source: "https://www.instagram.com/reel/De1X0WPS_Cb/" },
   ),
   recipe(
     26,
@@ -542,7 +555,7 @@ export const recipes = [
       ["Bumbui", "Masukkan bahan 2, masak sampai matang. Hidangkan.", "45678", 120],
     ],
     false,
-    { source: "https://www.instagram.com/reel/DGUs2pfTBVc/" },
+    { account: "resepsatset_rudy", photo: true, source: "https://www.instagram.com/reel/DGUs2pfTBVc/" },
   ),
   recipe(
     27,
@@ -563,7 +576,109 @@ export const recipes = [
       ["Simpan", "Tunggu sampai dingin, simpan dalam wadah dan tutup rapat.", ""],
     ],
     false,
-    { source: "https://www.instagram.com/reel/DMl_wZVv4w0/" },
+    { account: "resepsatset_rudy", photo: true, source: "https://www.instagram.com/reel/DMl_wZVv4w0/" },
+  ),
+  recipe(
+    28,
+    "Sup Selada Ayam",
+    "Ayam",
+    20,
+    3,
+    [3, 9],
+    "Sup ayam fillet berkuah gurih dengan selada yang masih renyah, tinggi protein dan serat.",
+    "Masukkan selada paling akhir lalu matikan api supaya tetap renyah dan hijau.",
+    "250 gram Paha ayam fillet,5 siung Bawang putih,1 batang Daun bawang,1000 ml Air|1 sdm Kecap asin,1 sdt Garam,0.5 sdt Kaldu bubuk,0.33 sdt Merica bubuk,0.5 bonggol Selada,2 sdt Minyak wijen",
+    [
+      ["Tumis bawang", "Tumis bawang putih dan daun bawang hingga kecoklatan.", "12", 120],
+      ["Masak ayam", "Masukkan ayam, masak hingga berubah warna.", "0", 180],
+      ["Didihkan kuah", "Masukkan air, didihkan.", "3", 240],
+      ["Bumbui", "Bumbui dengan kecap asin, garam, kaldu bubuk, merica dan minyak wijen.", "45679"],
+      ["Masak perlahan", "Kecilkan api, masak selama 10 menit.", "0", 600],
+      ["Masukkan selada", "Masukkan selada, lalu matikan api.", "8"],
+      ["Sajikan", "Sajikan bersama irisan daun bawang.", "2"],
+    ],
+    false,
+    {
+      account: "martinpraja",
+      photo: true,
+      groups: ["Bahan utama", "Bumbu & pelengkap"],
+      source: "https://www.instagram.com/reel/DHAL-02zL5y/",
+    },
+  ),
+  recipe(
+    29,
+    "Tumis Pare Kikil Tahu",
+    "Sayur",
+    30,
+    4,
+    [3, 5],
+    "Tumisan ala warteg: pare, kikil empuk dan tahu sutra dengan bumbu iris pedas gurih.",
+    "Remas pare dengan garam lalu cuci kembali supaya pahitnya berkurang.",
+    "2 buah Pare potong,200 gram Kikil rebus daun salam,2 buah Tahu sutra potong dadu|5 siung Bawang merah,3 siung Bawang putih,5 buah Cabai merah keriting,5 buah Cabai rawit merah,2 batang Daun bawang|0.5 sdt Garam,1 sdt Kaldu jamur,1 sdt Gula pasir,0.25 sdt Lada bubuk,1 sdm Saus tiram,150 ml Air,1 sdm Minyak goreng",
+    [
+      ["Siapkan pare", "Potong pare, remas dengan garam, lalu cuci kembali dan tiriskan.", "0"],
+      ["Tumis bumbu iris", "Panaskan minyak, tumis bawang merah, bawang putih, cabai dan daun bawang hingga harum.", "3,4,5,6,7,14", 120],
+      ["Masukkan kikil dan tahu", "Masukkan kikil yang sudah direbus empuk dan tahu sutra, aduk rata.", "1,2", 180],
+      ["Masukkan pare", "Masukkan pare, aduk hingga mulai layu.", "0", 180],
+      ["Bumbui", "Tambahkan garam, kaldu jamur, gula, lada, saus tiram dan air. Masak hingga kuah menyusut dan bumbu meresap.", "8,9,10,11,12,13", 300],
+    ],
+    false,
+    {
+      account: "dapurade50",
+      photo: true,
+      groups: ["Bahan utama", "Bumbu iris", "Bumbu & pelengkap"],
+      source: "https://www.instagram.com/reel/CdkZW45AX18/",
+    },
+  ),
+  recipe(
+    3,
+    "Cah Telur Kangkung",
+    "Telur",
+    15,
+    2,
+    [3, 5],
+    "Telur orak-arik dan kangkung disiram saus gurih manis pedas, menu hemat akhir bulan.",
+    "Petik kangkung dan tiriskan sampai kering supaya saus tidak encer.",
+    "2 butir Telur,5 siung Bawang putih iris,5 siung Bawang merah iris,2 buah Cabai merah besar iris,150 gram Kangkung|1 sdm Saus tiram,1.5 sdm Kecap manis,1.5 sdm Kecap asin,1 sdm Saus tomat,1 sdm Saus sambal,1 sdt Lada putih,1 sdt Gula,1 sdt Kaldu jamur,1 sdt Bawang putih bubuk,50 ml Air",
+    [
+      ["Siapkan bahan", "Petik kangkung, cuci bersih lalu tiriskan. Iris bawang merah, bawang putih dan cabai merah besar.", "1,2,3,4"],
+      ["Orak-arik telur", "Kocok lepas telur. Panaskan sedikit minyak, masak telur sambil diaduk hingga orak-arik matang, angkat dan sisihkan.", "0", 120],
+      ["Campur saus", "Campurkan semua bahan saus dan bumbu dalam wadah, aduk hingga rata.", "5,6,7,8,9,10,11,12,13,14"],
+      ["Tumis bawang", "Tumis bawang merah, bawang putih dan cabai hingga harum.", "1,2,3", 90],
+      ["Masak kangkung", "Masukkan kangkung dan saus, aduk cepat hingga kangkung layu.", "4,5,6,7,8,9,14", 120],
+      ["Sajikan", "Masukkan kembali telur orak-arik, aduk rata dan hidangkan.", "0"],
+    ],
+    false,
+    {
+      account: "hendrikpyong",
+      groups: ["Bahan utama", "Saus & bumbu"],
+      source: "https://www.instagram.com/hendrikpyong",
+    },
+  ),
+  recipe(
+    8,
+    "Buncis Telur Belacan",
+    "Sayur",
+    20,
+    3,
+    [3, 5],
+    "Buncis dan telur dimasak bumbu halus belacan yang pedas gurih, favorit keluarga.",
+    "Rebus buncis sebentar dengan sedikit garam hingga setengah matang supaya warna hijaunya tetap cerah.",
+    "10 buah Cabai merah keriting,1 buah Cabai rawit merah,10 siung Bawang merah,4 siung Bawang putih,1 sdm Ebi|200 gram Buncis,1 sdm Ikan teri,0.5 buah Tomat,1 sdt Terasi,1 butir Telur|2 sdt Kaldu jamur,0.5 sdt Merica bubuk,0.5 sdt Garam,0.5 sdt Gula pasir",
+    [
+      ["Haluskan bumbu", "Haluskan cabai merah keriting, cabai rawit, bawang merah, bawang putih dan ebi.", "0,1,2,3,4"],
+      ["Rebus buncis", "Cuci bersih buncis, potong sesuai selera. Rebus sebentar dengan sedikit garam hingga setengah matang, angkat dan tiriskan.", "5", 180],
+      ["Tumis bumbu halus", "Tumis bumbu halus bersama terasi dan ikan teri hingga harum dan matang.", "0,1,2,3,4,6,8", 180],
+      ["Masukkan tomat dan buncis", "Masukkan tomat dan buncis, aduk rata.", "5,7", 120],
+      ["Bumbui", "Tambahkan kaldu jamur, merica, garam dan gula. Aduk dan koreksi rasa.", "10,11,12,13"],
+      ["Masukkan telur", "Masukkan telur, orak-arik hingga matang dan tercampur rata. Hidangkan.", "9", 120],
+    ],
+    false,
+    {
+      account: "adekoerniawan_s",
+      groups: ["Bumbu halus", "Bahan utama", "Bumbu tambahan"],
+      source: "https://www.instagram.com/adekoerniawan_s",
+    },
   ),
 ];
 export function quantity(n: number) {

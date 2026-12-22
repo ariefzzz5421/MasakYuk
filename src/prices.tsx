@@ -1,14 +1,15 @@
 "use client";
 import { useState } from "react";
 import { useSearchParams } from "next/navigation";
-import { Search, CalendarDays } from "lucide-react";
-import { Market, dateID } from "./market";
+import { Search, CalendarDays, LayoutGrid, Drumstick, Carrot, Leaf, Wheat } from "lucide-react";
+import { Market, MarketLite, dateID, shopeeSearchUrl } from "./market";
 import { foodId } from "./data/food-id";
 import { Food } from "./food";
 import { recipes } from "./data/recipes";
 import { rupiah } from "./data/pans";
 import data from "./data/prices.json";
 const categories = ["Semua", "Protein", "Sayur", "Bumbu", "Pokok"];
+const categoryIcons = [LayoutGrid, Drumstick, Carrot, Leaf, Wheat];
 export function Prices() {
   const params = useSearchParams();
   return (
@@ -67,16 +68,20 @@ function Catalog({ initial }: { initial: string }) {
         </select>
       </div>
       <div className="categoryBar">
-        {categories.map((c) => (
-          <button
-            className="secondary"
-            key={c}
-            aria-pressed={section === c}
-            onClick={() => setSection(c)}
-          >
-            {c}
-          </button>
-        ))}
+        {categories.map((c, i) => {
+          const Icon = categoryIcons[i];
+          return (
+            <button
+              className="secondary"
+              key={c}
+              aria-pressed={section === c}
+              onClick={() => setSection(c)}
+            >
+              <Icon aria-hidden size={17} />
+              {c}
+            </button>
+          );
+        })}
       </div>
       <div className="catalogInfo">
         <strong role="status">{items.length} bahan</strong>
@@ -103,6 +108,11 @@ function Catalog({ initial }: { initial: string }) {
                 <small>Dicek {dateID(item.checkedAt)}</small>
               )}
               <Market store="Blibli" seller={item.seller} url={item.url} />
+              <MarketLite
+                store="Shopee"
+                url={shopeeSearchUrl(item.name)}
+                label="Cari bahan ini di Shopee"
+              />
             </section>
           ))}
         </div>

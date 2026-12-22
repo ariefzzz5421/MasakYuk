@@ -35,3 +35,31 @@ export function dateID(date: string) {
     timeZone: "UTC",
   });
 }
+// Lite commerce chip: small store logo + name, for ingredient breakdowns.
+export function MarketLite({
+  store,
+  url,
+  label,
+}: {
+  store: string;
+  url: string;
+  label?: string;
+}) {
+  return (
+    <a
+      className="marketLite"
+      href={url}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label={(label || store) + " di " + store}
+    >
+      <img alt="" width={18} height={18} src={"/toko/" + store + ".png"} />
+      {label || store}
+    </a>
+  );
+}
+// Shopee has no verified price snapshot here, so this is a search link,
+// labelled as such, never presented as a checked price.
+export function shopeeSearchUrl(name: string) {
+  return "https://shopee.co.id/search?keyword=" + encodeURIComponent(name);
+}

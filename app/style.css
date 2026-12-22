@@ -1475,3 +1475,54 @@ html[data-intro="play"] .siteIntro {
     display: none !important;
   }
 }
+
+/* Lite commerce chips (store logo + short label) */
+.marketLite {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 32px;
+  padding: 4px 10px 4px 6px;
+  border: 1px solid #e7ddcb;
+  border-radius: 999px;
+  background: #fffef9;
+  color: #34291f;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1;
+  white-space: nowrap;
+}
+.marketLite:hover {
+  background: #f5ead8;
+}
+.marketLite > img {
+  width: 18px;
+  height: 18px;
+  object-fit: contain;
+  flex: none;
+}
+.costSources {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.grocery .marketLite {
+  margin-top: 8px;
+  align-self: flex-start;
+}
+/* Ingredient / recipe filter icons */
+.categoryBar button {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+.filterField {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+}
+.filterField > svg {
+  flex: none;
+  color: var(--red);
+}

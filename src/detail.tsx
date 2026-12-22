@@ -45,19 +45,19 @@ export function Detail({ r }: { r: Recipe }) {
                   href={r.source}
                   target="_blank"
                   rel="noreferrer"
-                  aria-label="Lihat resep asli di Instagram @resepsatset_rudy"
+                  aria-label={"Lihat resep asli di Instagram @" + r.account}
                 >
                   <InstagramIcon size={22} />
                   <span>
                     {r.imageSourceUrl === r.source
                       ? "Resep & foto: "
-                      : "Inspirasi resep: "}
-                    <strong>@resepsatset_rudy</strong>
+                      : "Resep: "}
+                    <strong>@{r.account}</strong>
                   </span>
                 </a>
                 <a
                   className="red"
-                  href="https://www.instagram.com/resepsatset_rudy"
+                  href={"https://www.instagram.com/" + r.account}
                   target="_blank"
                   rel="noreferrer"
                 >

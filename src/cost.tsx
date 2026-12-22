@@ -5,6 +5,7 @@ import { ChevronDown, Wallet } from "lucide-react";
 import { estimate, type Overrides } from "./data/cost";
 import { amount, type Recipe } from "./data/recipes";
 import { useLocal } from "./shared";
+import { MarketLite, shopeeSearchUrl } from "./market";
 import "./cost.css";
 
 const money = (value: number) =>
@@ -113,6 +114,18 @@ export function Cost({
                         {money(offer.price)} / {number(offer.pack)} {unit}
                       </small>
                     </div>
+                    <span className="costSources">
+                      <MarketLite
+                        store="Blibli"
+                        url={product.url}
+                        label="Sumber harga"
+                      />
+                      <MarketLite
+                        store="Shopee"
+                        url={shopeeSearchUrl(product.name)}
+                        label="Cari di Shopee"
+                      />
+                    </span>
                     <button
                       onClick={() => setEdit(edit === key ? null : key)}
                       aria-label={"Ubah harga " + name}

@@ -11,8 +11,9 @@ export default function Page() {
     <div className="wrap page pantry">
       <h1>Bahan</h1>
       <p>
-        Harga per kemasan dari Blibli. Harga bisa berubah sesuai toko, wilayah,
-        dan promo. Ongkir belum termasuk.
+        Harga per kemasan dari Blibli, plus tautan cari bahan yang sama di
+        Shopee. Harga bisa berubah sesuai toko, wilayah, dan promo. Ongkir
+        belum termasuk.
       </p>
       <Suspense
         fallback={
