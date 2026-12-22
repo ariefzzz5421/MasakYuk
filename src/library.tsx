@@ -19,6 +19,7 @@ import {
 import { recipes, Recipe } from "./data/recipes";
 import { pans } from "./data/pans";
 import { Save, Meta, useLocal } from "./shared";
+import { InstagramIcon } from "./instagram-icon";
 export function Cards({ items }: { items: Recipe[] }) {
   return (
     <div className="cards">
@@ -32,6 +33,12 @@ export function Cards({ items }: { items: Recipe[] }) {
                 alt={r.title}
                 src={r.image}
               />
+              {r.source && (
+                <span className="sourceBadge">
+                  <InstagramIcon size={16} />
+                  @resepsatset_rudy
+                </span>
+              )}
             </div>
             <div className="pad">
               <h3>{r.title}</h3>

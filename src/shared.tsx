@@ -11,6 +11,10 @@ import {
   Clock3,
   UsersRound,
   ChartNoAxesColumnIncreasing,
+  House,
+  BookOpen,
+  Carrot,
+  CookingPot,
 } from "lucide-react";
 import { brand } from "./data/config";
 import type { Recipe } from "./data/recipes";
@@ -64,12 +68,14 @@ export function Header() {
           <span>{brand}</span>
         </Link>
         <nav className={open ? "open" : ""}>
-          {[
-            ["/", "Beranda"],
-            ["/resep", "Jelajah Resep"],
-            ["/bahan", "Bahan"],
-            ["/pan", "Panduan Wajan"],
-          ].map(([url, label]) => (
+          {(
+            [
+              ["/", "Beranda", House],
+              ["/resep", "Jelajah Resep", BookOpen],
+              ["/bahan", "Bahan", Carrot],
+              ["/pan", "Panduan Wajan", CookingPot],
+            ] as const
+          ).map(([url, label, Icon]) => (
             <Link
               key={url}
               onClick={() => set(false)}
@@ -85,6 +91,7 @@ export function Header() {
               }
               href={url}
             >
+              <Icon size={19} strokeWidth={2.3} aria-hidden="true" />
               {label}
             </Link>
           ))}

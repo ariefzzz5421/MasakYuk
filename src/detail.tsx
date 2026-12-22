@@ -9,6 +9,7 @@ import { Recipe } from "./data/recipes";
 import { pans } from "./data/pans";
 import { Meta, Save, useLocal, Basket } from "./shared";
 import { Ingredients } from "./ingredients";
+import { InstagramIcon } from "./instagram-icon";
 export function Detail({ r }: { r: Recipe }) {
   const [scale] = useLocal("scale" + r.slug, 1),
     [bag, set] = useLocal<Basket>("basket", {}),
@@ -36,24 +37,41 @@ export function Detail({ r }: { r: Recipe }) {
           <p>{r.description}</p>
           <div>Anggaran · {r.budget}</div>
           <Cost r={r} scale={scale} />
-          <div>
+          <div className="credit">
             {r.source ? (
               <>
-                <a className="red" href={r.source}>
-                  Inspirasi resep: @resepsatset_rudy
-                </a>{" "}
-                ·{" "}
-                <a href="https://www.youtube.com/@BukuResepSatsetRudy">
-                  YouTube
+                <a
+                  className="creditLink"
+                  href={r.source}
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label="Lihat resep asli di Instagram @resepsatset_rudy"
+                >
+                  <InstagramIcon size={22} />
+                  <span>
+                    {r.imageSourceUrl === r.source
+                      ? "Resep & foto: "
+                      : "Inspirasi resep: "}
+                    <strong>@resepsatset_rudy</strong>
+                  </span>
+                </a>
+                <a
+                  className="red"
+                  href="https://www.instagram.com/resepsatset_rudy"
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  Profil Instagram ↗
                 </a>
               </>
             ) : (
               "Resep contoh"
-            )}{" "}
-            ·{" "}
-            <a className="red" href={r.imageSourceUrl}>
-              Sumber foto
-            </a>
+            )}
+            {r.imageSourceUrl !== r.source && (
+              <a className="red" href={r.imageSourceUrl}>
+                Sumber foto
+              </a>
+            )}
           </div>
           <Link className="primary" href={"/resep/" + r.slug + "/masak"}>
             <Play fill="currentColor" />

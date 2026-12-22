@@ -177,10 +177,47 @@ nav.open {
 nav a {
   display: flex;
   align-items: center;
+  gap: 8px;
   min-height: 48px;
   position: relative;
   font-weight: 650;
   font-size: 15px;
+}
+nav a svg {
+  flex: none;
+}
+.credit {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 14px;
+}
+.creditLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  font-size: 14px;
+}
+.creditLink:hover {
+  text-decoration: underline;
+}
+.sourceBadge {
+  position: absolute;
+  left: 10px;
+  bottom: 10px;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px 5px 7px;
+  border-radius: 999px;
+  background: #fffef9f2;
+  box-shadow: 0 2px 8px #18100926;
+  color: #292219;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1;
 }
 nav a:hover,
 .active,
